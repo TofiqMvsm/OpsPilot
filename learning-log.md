@@ -18,3 +18,11 @@
 - **Did:** Moved project to a personal laptop. First main.tf: init, plan, apply, destroy on rg-opspilot-dev (azurerm v4.81.0).
 - **Learned:** resource "type" "nickname" { name = Azure name }. The type comes from provider docs and can't be changed. plan is safe, apply/destroy change Azure.
 - **Next:** Add a storage account that references the resource group.
+
+
+## Day 5 - 27 Nov 2026
+- **Did:** Added a storage account that references the resource group (azurerm_resource_group.main.name / .location). Plan, apply, checked in portal, destroy.
+- **Broke / confused me:** 403 RequestDisallowedByAzure. Student subscription has an allowed-regions policy (sys.regionrestriction): belgiumcentral, switzerlandnorth, italynorth, denmarkeast, swedencentral. RG was allowed in westeurope but the storage account wasn't, because the policy checks resources, not resource groups. Moved to swedencentral, RG was replaced (-/+).
+- **Learned:** Partial apply keeps what was created in state. References make one change apply everywhere. Destroy goes in reverse dependency order.
+- **Next:** Split into variables.tf and outputs.tf, add tags.
+
