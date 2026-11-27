@@ -20,9 +20,16 @@
 - **Next:** Add a storage account that references the resource group.
 
 
-## Day 5 - 27 Nov 2026
+## Day 5 
 - **Did:** Added a storage account that references the resource group (azurerm_resource_group.main.name / .location). Plan, apply, checked in portal, destroy.
 - **Broke / confused me:** 403 RequestDisallowedByAzure. Student subscription has an allowed-regions policy (sys.regionrestriction): belgiumcentral, switzerlandnorth, italynorth, denmarkeast, swedencentral. RG was allowed in westeurope but the storage account wasn't, because the policy checks resources, not resource groups. Moved to swedencentral, RG was replaced (-/+).
 - **Learned:** Partial apply keeps what was created in state. References make one change apply everywhere. Destroy goes in reverse dependency order.
 - **Next:** Split into variables.tf and outputs.tf, add tags.
 
+
+
+## Day 6 
+- **Did:** Split into main.tf, variables.tf, outputs.tf. Added tags variable (map), outputs for RG name and blob endpoint. Ran fmt + validate before plan.
+- **Learned:** var.x to use a variable. Outputs need the full address (type.nickname.attribute). fmt only changes style, validate checks logic offline. Blob = file, endpoint = URL.
+- **Broke / confused me:** Output without the resource address, typo in variable name that Terraform didn't catch because the variable was unused.
+- **Next:** Look at the state file, then remote state in a storage account.
