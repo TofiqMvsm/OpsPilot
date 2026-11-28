@@ -33,3 +33,20 @@
 - **Learned:** var.x to use a variable. Outputs need the full address (type.nickname.attribute). fmt only changes style, validate checks logic offline. Blob = file, endpoint = URL.
 - **Broke / confused me:** Output without the resource address, typo in variable name that Terraform didn't catch because the variable was unused.
 - **Next:** Look at the state file, then remote state in a storage account.
+
+
+
+
+## Day 7
+- **Did:**
+  - Explored state: `terraform state list`, `terraform state show`, read the tfstate file.
+  - Wrote `scripts/bootstrap-tfstate.sh`: resource group `rg-opspilot-tfstate`, storage account, blob versioning + soft delete (7 days), `tfstate` container, role assignment.
+  - Added `backend "azurerm"` (key `dev.terraform.tfstate`, `use_azuread_auth = true`) and ran `terraform init -migrate-state`.
+  - Deleted local `terraform.tfstate` and `.backup`, confirmed `plan` still works from remote state.
+- **Learned:**
+  - Terraform reads state on every plan/apply/destroy. Losing it means orphaned resources (fix: backup, versioning, `terraform import`).
+  - Remote backend: team and pipeline share one state, locking stops two applies at once, versioning replaces `tfstate.backup`.
+  - Management plane vs data plane: subscription Owner can create storage accounts but can't read blobs. Data access needs Storage Blob Data Contributor.
+- **Broke / confused me:**
+  - `init -migrate-state` failed: 403 AuthorizationPermissionMismatch. Fixed by assigning Storage Blob Data Contributor scoped to the state storage account, waited a few minutes.
+- **Next:** Phase 2, write a Dockerfile from scratch for a small Python script.
