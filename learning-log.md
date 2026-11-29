@@ -50,3 +50,16 @@
 - **Broke / confused me:**
   - `init -migrate-state` failed: 403 AuthorizationPermissionMismatch. Fixed by assigning Storage Blob Data Contributor scoped to the state storage account, waited a few minutes.
 - **Next:** Phase 2, write a Dockerfile from scratch for a small Python script.
+
+
+
+## Day 8 - 29 Nov 2026
+- **Did:**
+  - Installed Docker Desktop (per-user, WSL 2 backend), turned on WSL integration.
+  - Wrote app/main.py: prints a message, reads ENVIRONMENT with a default.
+  - Wrote my first Dockerfile from the docs: FROM python slim (pinned), WORKDIR, COPY, ENV, CMD exec form. Built and ran it.
+  - Hardened it: system user appuser (useradd -r -M), USER instruction, .dockerignore.
+- **Learned:**
+  - Layer order: rarely-changing first (useradd), often-changing last (COPY), so edits don't rebuild everything.
+  - Files copied before USER belong to root, so the app can read but not modify its own code.
+  - .dockerignore: one pattern per line, **/ = any folder. Docker still reads an ignored Dockerfile to build.
