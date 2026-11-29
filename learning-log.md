@@ -9,7 +9,7 @@
 - **Broke / confused me:** az login said "No subscriptions found" because a Microsoft account is not a subscription. Fixed by signing up for Azure. Also started the project under /mnt/c by mistake.
 - **Next:** Set budget alert, then start Terraform: resource group
 
-## Day 3 - date you made the budget
+## Day 3
 - **Did:** Created a 50 budget with Actual alerts at 25/50/100%
 - **Learned:** A budget only sends emails, it doesn't stop spending. Free credit lasts 30 days from sign-up.
 
@@ -53,7 +53,7 @@
 
 
 
-## Day 8 - 29 Nov 2026
+## Day 8
 - **Did:**
   - Installed Docker Desktop (per-user, WSL 2 backend), turned on WSL integration.
   - Wrote app/main.py: prints a message, reads ENVIRONMENT with a default.
@@ -63,3 +63,10 @@
   - Layer order: rarely-changing first (useradd), often-changing last (COPY), so edits don't rebuild everything.
   - Files copied before USER belong to root, so the app can read but not modify its own code.
   - .dockerignore: one pattern per line, **/ = any folder. Docker still reads an ignored Dockerfile to build.
+
+
+## Day 9
+- **Did:** FastAPI app with GET /health, requirements.txt, Dockerfile installs dependencies before copying code. Ran with -p 8000:8000, curl and /docs work. Reached it from another laptop over eduroam.
+- **Learned:** venv because Ubuntu blocks system pip. FastAPI = logic, Uvicorn = server, main:app = file:variable. Exec form needs every flag and value as separate items. App must listen on 0.0.0.0 inside the container. -p laptop:container. EXPOSE is only documentation.
+- **Broke:** pip install without -r, "--host 0.0.0.0" as one argument, -rm instead of --rm, __pycache__ almost committed.
+- **Next:** Phase 3, GitHub Actions.

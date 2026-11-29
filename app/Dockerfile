@@ -4,11 +4,17 @@ WORKDIR /app
 
 RUN useradd -r -M appuser
 
+COPY requirements.txt /app/
+
+RUN pip install --no-cache-dir -r requirements.txt
+
 COPY . .
 
 USER appuser
 
 ENV ENVIRONMENT=default
 
-CMD ["python3", "main.py"]
+EXPOSE 8000
+
+CMD ["uvicorn" , "main:app", "--host",  "0.0.0.0", "--port", "8000"]
 
