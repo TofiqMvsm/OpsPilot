@@ -1,7 +1,10 @@
-import os
+from fastapi import FastAPI
+import os 
 
 
+app = FastAPI()
 
-print("OpsPilot starting") 
 
-print(f"Environment : {os.getenv("ENVIRONMENT","local")}")
+@app.get('/health')
+async def health():
+    return {"status" : "healthy", "environment" :  os.getenv("ENVIRONMENT","local")}
