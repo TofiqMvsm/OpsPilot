@@ -1,0 +1,22 @@
+name: CI
+
+on: 
+  pull_request:
+    branches:
+      - main
+
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out code
+      uses: actions/checkout@v4
+    - name: Running the CI
+      run: echo "OpsPilot CI is running"
+    - name: Listing the repo
+      run: ls -l
+    - name: Branch
+      run: echo ${{github.ref}}
+    - name: Comparing github.ref and github.head_ref
+      run: echo ${{github.head_ref}}  
