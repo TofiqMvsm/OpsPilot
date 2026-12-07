@@ -70,3 +70,9 @@
 - **Learned:** venv because Ubuntu blocks system pip. FastAPI = logic, Uvicorn = server, main:app = file:variable. Exec form needs every flag and value as separate items. App must listen on 0.0.0.0 inside the container. -p laptop:container. EXPOSE is only documentation.
 - **Broke:** pip install without -r, "--host 0.0.0.0" as one argument, -rm instead of --rm, __pycache__ almost committed.
 - **Next:** Phase 3, GitHub Actions.
+
+
+
+## Day 10
+- **Did:** First GitHub Actions workflow (.github/workflows/ci.yml) on pull requests to main: checkout, echo, ls, branch name. Broke it on purpose three ways.
+- **Next:** Session 2, terraform fmt -check and validate in the workflow.
