@@ -12,11 +12,11 @@ jobs:
     steps:
     - name: Check out code
       uses: actions/checkout@v4
-    - name  : Running Opspilot
-          run: echo "OpsPilot CI is running"
+    - name: Running Opspilot
+      run: echo "OpsPilot CI is running"
     - name: Listing the repo
       run: ls -l
-    - name: Branch
+    - name: Github Ref
       run: echo ${{github.ref}}
-    - name: Comparing github.ref and github.head_ref
+    - name: Github.head_ref
       run: echo ${{github.head_ref}}  
