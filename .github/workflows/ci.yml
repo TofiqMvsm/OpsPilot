@@ -10,9 +10,12 @@ jobs:
   hello:
     runs-on: ubuntu-latest
     steps:
-    #- name: Check out code
-      #uses: actions/checkout@v4
+    - name: Check out code
+      uses: actions/checkout@v4
     - name: Running the CI
+    - name: Fail on purpose
+      run: exit 1
+    - name: Running Opspilot
       run: echo "OpsPilot CI is running"
     - name: Listing the repo
       run: ls -l
