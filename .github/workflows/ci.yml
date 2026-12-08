@@ -7,16 +7,22 @@ on:
 
 
 jobs:
-  hello:
+  terraform-checks:
     runs-on: ubuntu-latest
+    defaults: 
+      run:
+        shell: bash
+        working-directory: terraform
     steps:
-    - name: Check out code
-      uses: actions/checkout@v4
-    - name: Running Opspilot
-      run: echo "OpsPilot CI is running"
-    - name: Listing the repo
-      run: ls -l
-    - name: Github Ref
-      run: echo ${{github.ref}}
-    - name: Github.head_ref
-      run: echo ${{github.head_ref}}  
+      - name: Check out code
+        uses: actions/checkout@v4
+      - name: Default configuration installs
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.2"
+      - name: Formatting tf files
+        run: terraform fmt -check
+      - name: Downloads Provider
+        run: terraform init -backend=false
+      - name: Checks the code
+        run: terraform validate
