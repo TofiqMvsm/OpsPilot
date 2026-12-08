@@ -26,3 +26,31 @@ jobs:
         run: terraform init -backend=false
       - name: Checks the code
         run: terraform validate
+
+
+
+
+  docker-build:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: opspilot:${{ github.sha }}
+    defaults:
+
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+     - name: Checkout the code
+       uses: actions/checkout@v4 
+     - name: Building a image
+       run: docker build -t $IMAGE .
+     - name: Running the image
+       run: docker run -d --name opspilot-test -p 8000:8000 $IMAGE
+     - name: Smoke test with curl
+       run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8000/health
+     - name: Docker logs
+       if: ${{ always() }}
+       run: docker logs opspilot-test
+     - name: Clean up
+       if: ${{ always() }}
+       run: docker rm -f opspilot-test
