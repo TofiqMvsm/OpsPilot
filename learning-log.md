@@ -76,3 +76,7 @@
 ## Day 10
 - **Did:** First GitHub Actions workflow (.github/workflows/ci.yml) on pull requests to main: checkout, echo, ls, branch name. Broke it on purpose three ways.
 - **Next:** Session 2, terraform fmt -check and validate in the workflow.
+
+## Day 11
+- **Did:** terraform-checks job: setup-terraform pinned to 1.17.2, fmt -check, init -backend=false, validate, with working-directory terraform. Broke fmt and validate on purpose, both failed the PR.
+- **Learned:** every uses: needs @version. with: passes inputs to actions. Without working-directory the job checks an empty folder and passes. /terraform = disk root, terraform = relative to the repo. steps must sit at the job level, not inside defaults. -backend=false skips remote state.
