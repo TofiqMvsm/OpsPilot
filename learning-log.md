@@ -95,3 +95,10 @@
 - **Learned:** App registration = the identity, service principal = its account that gets roles, federated credential = who may use it. A role assignment is who + what + where. New GitHub repos have owner and repo ID numbers in the subject, so old tutorials don't match.
 - **Broke:** JSON pasted straight into the script, missing $ on variables, role name without quotes.
 - **Next:** Session 5, terraform plan on pull requests.
+
+
+
+## Day 14
+- **Did:** terraform-plan job runs on every pull request, using OIDC and the real remote state. Replaced the azure-login test job. Wrote the README.
+- **Learned:** Terraform logs in by itself through the ARM_ variables, so azure/login isn't needed. A wrong secret name gives an empty value, not an error. -input=false stops it waiting for an answer.
+- **Next:** Session 6, terraform apply after merge.
