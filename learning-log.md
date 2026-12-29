@@ -80,3 +80,11 @@
 ## Day 11
 - **Did:** terraform-checks job: setup-terraform pinned to 1.17.2, fmt -check, init -backend=false, validate, with working-directory terraform. Broke fmt and validate on purpose, both failed the PR.
 - **Learned:** every uses: needs @version. with: passes inputs to actions. Without working-directory the job checks an empty folder and passes. /terraform = disk root, terraform = relative to the repo. steps must sit at the job level, not inside defaults. -backend=false skips remote state.
+
+
+
+## Day 12
+- **Did:** docker-build job: builds app/ with tag opspilot:${{ github.sha }} (job env), runs it detached with --name, smoke tests /health with curl, shows logs and cleans up with if: always(). Two jobs run in parallel on separate runners.
+- **Learned:** CI builds from scratch, my laptop image isn't there. Tag = name:label, commit SHA makes every image traceable. -d so the step doesn't wait forever, --name so later steps can find the container. if: always() runs logs/cleanup even after failure. GitHub runs bash with -e -o pipefail.
+- **Broke:** smoke test failed at 0s with curl (56) connection reset. Docker's port proxy resets while the app is still starting, and --retry doesn't cover resets. Empty Docker logs confirmed it was timing. Fixed with --retry-all-errors.
+- **Next:** Session 4, OIDC: GitHub logs into Azure.
