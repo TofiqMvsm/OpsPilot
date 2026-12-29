@@ -88,3 +88,10 @@
 - **Learned:** CI builds from scratch, my laptop image isn't there. Tag = name:label, commit SHA makes every image traceable. -d so the step doesn't wait forever, --name so later steps can find the container. if: always() runs logs/cleanup even after failure. GitHub runs bash with -e -o pipefail.
 - **Broke:** smoke test failed at 0s with curl (56) connection reset. Docker's port proxy resets while the app is still starting, and --retry doesn't cover resets. Empty Docker logs confirmed it was timing. Fixed with --retry-all-errors.
 - **Next:** Session 4, OIDC: GitHub logs into Azure.
+
+
+## Day 13
+- **Did:** OIDC login from GitHub Actions to Azure. scripts/bootstrap-oidc.sh creates the app registration, service principal, federated credential and two roles. Added the azure-login job.
+- **Learned:** App registration = the identity, service principal = its account that gets roles, federated credential = who may use it. A role assignment is who + what + where. New GitHub repos have owner and repo ID numbers in the subject, so old tutorials don't match.
+- **Broke:** JSON pasted straight into the script, missing $ on variables, role name without quotes.
+- **Next:** Session 5, terraform plan on pull requests.
