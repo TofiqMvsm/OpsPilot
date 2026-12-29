@@ -17,16 +17,17 @@ OpsPilot will receive those alerts through an API, store them, and sort them int
 - **API:** a FastAPI service with a `/health` endpoint
 - **Container:** a Docker image that runs as a non-root user
 - **Infrastructure:** Azure resources defined in Terraform, with remote state in Azure Storage
-- **CI:** every pull request checks the Terraform code, then builds and tests the image
-- **Azure login:** GitHub Actions signs in to Azure with OIDC, so no password is stored
- 
+- **CI:** every pull request checks the Terraform code, previews the
+ Azure changes with `terraform plan`, and builds and tests the image
+
+
 ## How it works
  
 ```mermaid
 flowchart LR
     PR[Pull request] --> TF[Check Terraform]
     PR --> DK[Build and test image]
-    PR --> LG[Log in to Azure with OIDC]
+    PR --> LG[Preview Azure changes with terraform plan]
     TF --> M[Merge to main]
     DK --> M
     LG --> M
@@ -114,7 +115,7 @@ terraform destroy
 - [x] Docker image with a non-root user
 - [x] CI checks for Terraform and Docker
 - [x] OIDC login from GitHub Actions to Azure
-- [ ] `terraform plan` on pull requests
+- [x] `terraform plan` on pull requests
 - [ ] `terraform apply` after merge, with approval
 - [ ] `POST /alerts` with validation and tests
 - [ ] Deploy to Azure Container Apps
