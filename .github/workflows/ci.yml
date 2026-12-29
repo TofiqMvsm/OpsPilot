@@ -59,6 +59,7 @@ jobs:
        
   azure-login:
     permissions:
+      id-token: write
       contents: read
     runs-on: ubuntu-latest
     steps:
